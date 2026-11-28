@@ -23,7 +23,7 @@
   <div class="scroll">
     <table>
       <thead>
-        <tr><th class="n">#</th><th>Name</th><th>Email</th><th>Phone</th><th>Applied</th><th>Status</th><th>is member</th><th>Decision</th></tr>
+        <tr><th class="n">#</th><th>Name</th><th>Email</th><th>Phone</th><th>Applied</th><th>Status</th><th>is member</th><th>Email</th><th>Decision</th></tr>
       </thead>
       <tbody>
         @for (a of filtered(); track a.id; let i = $index) {
@@ -35,6 +35,15 @@
             <td>{{ a.date | date: 'medium' }}</td>
             <td><span class="st" [class.ok]="a.status === 'approved'" [class.no]="a.status === 'rejected'">{{ a.status === 'rejected' ? 'Declined' : a.status === 'approved' ? 'Approved' : 'Pending' }}</span></td>
             <td><strong>{{ a.isMember ? 'true' : 'false' }}</strong></td>
+            <td>
+              @if (a.isMember) {
+                @if (a.emailSentAt) {
+                  <span class="st ok" [title]="'Sent ' + (a.emailSentAt | date: 'medium')">Sent</span>
+                } @else {
+                  <button type="button" class="btn" [disabled]="busy() === a.id" (click)="sendEmail(a)">Send email</button>
+                }
+              } @else { <span class="dim">—</span> }
+            </td>
             <td class="acts">
               @if (!a.isMember) {
                 <button type="button" class="btn ok" [disabled]="busy() === a.id" (click)="decide(a, true)">Approve</button>
@@ -45,7 +54,7 @@
             </td>
           </tr>
         } @empty {
-          <tr><td colspan="8" class="empty">No applications in this list.</td></tr>
+          <tr><td colspan="9" class="empty">No applications in this list.</td></tr>
         }
       </tbody>
     </table>

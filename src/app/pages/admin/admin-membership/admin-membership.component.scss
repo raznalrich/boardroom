@@ -40,3 +40,5 @@ table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 62
 .btn.ok { border-color: #166534; color: #166534; &:hover:not(:disabled) { background: #166534; color: #fff; } }
 .btn.no { border-color: #B91C1C; color: #B91C1C; margin-left: 6px; &:hover:not(:disabled) { background: #B91C1C; color: #fff; } }
 .btn:disabled { opacity: .5; cursor: default; }
+
+.dim { color: #999; }

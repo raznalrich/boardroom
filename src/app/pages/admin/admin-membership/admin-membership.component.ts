@@ -45,7 +45,25 @@ export class AdminMembershipComponent {
     this.busy.set(a.id);
     this.message.set('');
     const { error } = await this.svc.decide(a.id, approve);
+    if (error || !approve) {
+      this.busy.set('');
+      this.message.set(error ?? a.name + ' was declined.');
+      return;
+    }
+    const mail = await this.svc.sendApprovalEmail(a.id);
     this.busy.set('');
-    this.message.set(error ?? (approve ? a.name + ' is now a member.' : a.name + ' was declined.'));
+    this.message.set(mail.error
+      ? a.name + ' is now a member, but the approval email failed: ' + mail.error + ' Use "Send email" to try again.'
+      : a.name + ' is now a member. Approval email sent to ' + a.email + '.');
+  }
+
+  /** Retry the approval email for an approved member whose email did not go out. */
+  async sendEmail(a: Application): Promise<void> {
+    this.busy.set(a.id);
+    this.message.set('');
+    const mail = await this.svc.sendApprovalEmail(a.id);
+    this.busy.set('');
+    this.message.set(mail.error ? 'Email to ' + a.email + ' failed: ' + mail.error
+      : mail.sent ? 'Approval email sent to ' + a.email + '.' : 'The approval email was already sent to ' + a.email + '.');
   }
 }
