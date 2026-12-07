@@ -14,7 +14,7 @@ export const SITE = {
   social: {
     facebook: 'https://www.facebook.com/beyondtheboardroom',
     instagram: 'https://www.instagram.com/beyondtheboardroom',
-    linkedin: 'https://www.linkedin.com/company/beyondtheboardroom',
+    linkedin: 'https://www.linkedin.com/company/beyond-the-boardroom-official/',
     x: 'https://x.com/beyondboardroom',
     youtube: 'https://www.youtube.com/@beyondtheboardroom'
   },
