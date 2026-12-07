@@ -2,13 +2,13 @@
   <div class="pg-container net-hero">
     <div>
       <span class="eyebrow">Network</span>
-      <h1>A private community of decision-makers</h1>
-      <p>Peer-to-peer connection for executives, founders and investors — through chapters, curated dinners and a members-only directory.</p>
+      <h1>Where Leaders Connect and Collaborate</h1>
+      <p>A growing professional community bringing together executives, founders, entrepreneurs, investors and business leaders. Through regional chapters, curated networking events and meaningful professional connections, we aim to create opportunities for collaboration, knowledge sharing and business growth.</p>
       <button type="button" class="pg-btn" style="margin-top:24px" (click)="open()">Apply for membership</button>
     </div>
     <div class="stat-box">
-      @for (s of stats; track s.l) {
-        <div><strong>{{ s.v }}</strong><span>{{ s.l }}</span></div>
+      @for (h of highlights; track h) {
+        <div><span class="mark" aria-hidden="true"></span><strong>{{ h }}</strong></div>
       }
     </div>
   </div>
@@ -16,13 +16,13 @@
 
 <section class="pg-section alt">
   <div class="pg-container">
-    <div class="chapters">
-      <div class="pg-title-row"><h2>Regional Chapters</h2><span class="rule"></span></div>
-      @for (c of chapters; track c.city) {
-        <div class="chap">
-          <span class="city">{{ c.city }}</span>
-          <div class="bar"><div [style.width.%]="c.members / 10"></div></div>
-          <span class="pg-meta">{{ c.members }}</span>
+    <div class="pg-title-row"><h2>Our Regional Focus</h2><span class="rule"></span></div>
+    <p class="region-intro">Rooted in the UAE with a growing global outlook, we connect leaders across these regions.</p>
+    <div class="regions">
+      @for (r of regions; track r.name) {
+        <div class="region">
+          <strong>{{ r.name }}</strong>
+          <span>{{ r.note }}</span>
         </div>
       }
     </div>

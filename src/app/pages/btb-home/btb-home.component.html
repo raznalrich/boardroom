@@ -262,45 +262,46 @@
         <a routerLink="/events" class="he-all">View all →</a>
       </div>
 
-      @if (nextEvent; as n) {
-        <div class="he-next">
-          <div class="he-next-info">
-            <span class="he-next-label"><i></i>UPCOMING EVENT</span>
-            <h3>{{ n.title }}</h3>
-            <p>📅 {{ evDay(n.date) }} {{ evMonth(n.date) }} {{ evYear(n.date) }} &nbsp;·&nbsp; 🕘 {{ n.time }} &nbsp;·&nbsp; 📍 {{ n.city }}</p>
-            <button type="button" class="he-next-btn" (click)="selectedEvent = n">View details</button>
-          </div>
-          <app-event-countdown [event]="n" />
+      <div class="he-next">
+        <div class="he-next-info">
+          <span class="he-next-label"><i></i>COMING SOON</span>
+          <h3>Our events programme is on its way</h3>
+          <p>Summits, roundtables and networking events for senior executives. Our first events will be announced here.</p>
         </div>
-      }
+      </div>
 
       <div class="he-grid">
-        @for (e of homeEvents; track e.id) {
+        @for (c of eventCategories; track c.name) {
           <article class="he-card">
-            <div class="he-date">
-              <strong>{{ evDay(e.date) }}</strong>
-              <span>{{ evMonth(e.date) }}</span>
-              <small>{{ evYear(e.date) }}</small>
-            </div>
+            <span class="he-icon" aria-hidden="true">{{ c.icon }}</span>
             <div class="he-info">
-              <span class="he-type" [class.summit]="e.type === 'Summit'">{{ e.type }}</span>
-              <h3>{{ e.title }}</h3>
-              <div class="he-meta">📍 {{ e.city }}</div>
-              <div class="he-meta">🕘 {{ e.time }}</div>
-              <span class="he-seats">{{ e.seats }}</span>
-              <button type="button" class="he-details" (click)="selectedEvent = e">Details</button>
+              <h3>{{ c.name }}</h3>
+              <div class="he-meta">{{ c.blurb }}</div>
+              <span class="he-seats">Coming Soon</span>
             </div>
           </article>
-        } @empty {
-          <p class="he-empty">No upcoming events right now. Check back soon.</p>
         }
+      </div>
+
+      <div class="he-partner">
+        <div class="he-partner-head">
+          <span class="he-next-label">PARTNER WITH US</span>
+          <h3>Be part of our first events</h3>
+          <p>We are now talking to sponsors, speakers and corporate partners who want to help shape our events programme.</p>
+        </div>
+        <div class="he-partner-grid">
+          @for (r of partnerRoles; track r.title) {
+            <div class="he-partner-card">
+              <span class="he-icon" aria-hidden="true">{{ r.icon }}</span>
+              <h4>{{ r.title }}</h4>
+              <p>{{ r.blurb }}</p>
+              <a class="he-next-btn" routerLink="/contact-us" [queryParams]="{ subject: r.subject }">{{ r.cta }} →</a>
+            </div>
+          }
+        </div>
       </div>
     </div>
   </section>
-
-  @if (selectedEvent; as ev) {
-    <app-event-detail-modal [event]="ev" (closed)="selectedEvent = null" />
-  }
 
   <!-- SECTION J: PRINT ARCHIVE & SPECIAL REPORTS -->
   <section class="print-archive-section">
@@ -385,6 +386,9 @@
       </div>
     </div>
   </section>
+
+  <!-- SECTION: NEWSLETTER SUBSCRIPTION -->
+  <app-newsletter-signup />
 
   <!-- SECTION L: GET IN TOUCH -->
   <section class="git-section" id="get-in-touch">

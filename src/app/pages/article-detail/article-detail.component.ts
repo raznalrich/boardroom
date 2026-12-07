@@ -5,11 +5,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { Article, ArticlesService } from '../../core/data/articles.service';
 import { sectorCover } from '../../core/data/sector.data';
+import { NewsletterSignupComponent } from '../../shared/newsletter-signup/newsletter-signup.component';
 
 @Component({
   selector: 'app-article-detail',
   standalone: true,
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, NewsletterSignupComponent],
   templateUrl: './article-detail.component.html',
   styleUrls: ['./article-detail.component.scss'],
   host: { class: 'pg' }

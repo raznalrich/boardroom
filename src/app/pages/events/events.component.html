@@ -1,43 +1,45 @@
 <section class="pg-hero ev-hero">
   <div class="pg-container">
     <span class="eyebrow">Events</span>
-    @if (next(); as n) {
-      <h1>{{ n.title }}</h1>
-      <p>{{ day(n.date) }} {{ month(n.date) }} {{ n.date.slice(0, 4) }} &nbsp;·&nbsp; {{ n.time }} &nbsp;·&nbsp; {{ n.city }}</p>
-      <div class="count-wrap"><app-event-countdown [event]="n" /></div>
-      <button type="button" class="pg-btn" (click)="selected.set(n)">Details &amp; registration</button>
-    } @else {
-      <h1>Events &amp; Roundtables</h1>
-      <p>Summits, keynotes and private gatherings for senior executives. New dates are announced here first.</p>
-    }
+    <h1>Events &amp; Roundtables</h1>
+    <p>We are building a programme of summits, roundtables and networking events for senior executives. Our first events will be announced here.</p>
+    <span class="soon-pill"><i></i>Coming Soon</span>
   </div>
 </section>
 
 <section class="pg-section">
   <div class="pg-container">
     <div class="pg-title-row"><h2>Upcoming Events</h2><span class="rule"></span></div>
-    <div class="pg-tabs">
-      @for (t of types; track t) {
-        <button [class.on]="active() === t" (click)="active.set(t)">{{ t }}</button>
+    <div class="cat-grid">
+      @for (c of categories; track c.name) {
+        <div class="pg-card cat-card">
+          <span class="cat-icon" aria-hidden="true">{{ c.icon }}</span>
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.blurb }}</p>
+          <span class="pg-badge">Coming Soon</span>
+        </div>
       }
     </div>
-    @for (e of filtered(); track e.id) {
-      <div class="pg-card ev-row">
-        <div class="date"><strong>{{ day(e.date) }}</strong><span>{{ month(e.date) }}</span></div>
-        <div class="ev-main">
-          <span class="pg-badge" [class.magenta]="e.type === 'Summit'" [class.dark]="e.type === 'Dinner'">{{ e.type }}</span>
-          <h3>{{ e.title }}</h3>
-          <span class="pg-meta">📍 {{ e.city }} · 🕘 {{ e.time }}</span>
-        </div>
-        <div class="ev-cta">
-          <span class="pg-meta">{{ e.seats }}</span>
-          <button type="button" class="pg-btn ghost" (click)="selected.set(e)">Details</button>
-        </div>
-      </div>
-    }
+    <p class="cat-note">Want to hear when we announce our first events? <a routerLink="/contact-us">Get in touch</a> and we will keep you informed.</p>
   </div>
 </section>
 
-@if (selected(); as ev) {
-  <app-event-detail-modal [event]="ev" (closed)="selected.set(null)" />
-}
+<section class="pg-section partner-sec">
+  <div class="pg-container">
+    <div class="partner-head">
+      <span class="eyebrow">Partner with us</span>
+      <h2>Be part of our first events</h2>
+      <p>We are now talking to sponsors, speakers and corporate partners who want to help shape our events programme. Get in touch early to be part of it from the start.</p>
+    </div>
+    <div class="partner-grid">
+      @for (r of partnerRoles; track r.title) {
+        <div class="pg-card partner-card">
+          <span class="cat-icon" aria-hidden="true">{{ r.icon }}</span>
+          <h3>{{ r.title }}</h3>
+          <p>{{ r.blurb }}</p>
+          <a class="pg-btn" routerLink="/contact-us" [queryParams]="{ subject: r.subject }">{{ r.cta }} →</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

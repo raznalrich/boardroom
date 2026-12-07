@@ -2,12 +2,7 @@
   <div class="pg-container">
     <span class="eyebrow">About us</span>
     <h1>Where leaders meet, learn and <em>lead</em></h1>
-    <p class="lead">{{ site.name }} is a media and community platform for business leaders in the Gulf, India and beyond. We bring together news, analysis, profiles, events and a private network, so decision-makers can see further and connect faster.</p>
-    <div class="stats">
-      <div><strong>6+</strong><span>Years of insight</span></div>
-      <div><strong>500+</strong><span>Leaders profiled</span></div>
-      <div><strong>40+</strong><span>Events hosted</span></div>
-    </div>
+    <p class="lead">{{ site.name }} is an emerging international business, leadership and lifestyle magazine showcasing the stories, ideas and perspectives shaping today's business world. Through insightful articles, exclusive interviews and expert opinions, we connect business leaders, entrepreneurs and professionals across industries. Rooted in the UAE with a growing global outlook, we aim to bring diverse voices from the Middle East, America, Asia, Africa and Europe. We believe every great idea has a story worth sharing, and every conversation has the power to inspire change.</p>
   </div>
 </section>
 
@@ -18,10 +13,22 @@
       <p>The most important conversations in business rarely happen in public. They happen in boardrooms, over private dinners and between leaders who trust one another. We started {{ site.name }} to open a window onto those conversations, and to give leaders a place of their own to meet, learn and be heard.</p>
       <p>Today we publish independent reporting and expert opinion, profile the people behind the decisions, host events across the region and run a private community built on introductions that matter.</p>
     </div>
-    <aside class="pg-card mission">
-      <h3>Our mission</h3>
-      <p>To give leaders the intelligence, perspective and relationships they need to make better decisions.</p>
-    </aside>
+  </div>
+</section>
+
+<section class="pg-section vm-sec">
+  <div class="pg-container vm-grid">
+    <article class="pg-card vm-card">
+      <span class="vm-label">Our vision</span>
+      <h3>Shaping Tomorrow's Conversations</h3>
+      <p>To become a recognised international platform for business, leadership and ideas, connecting visionary leaders, emerging entrepreneurs and influential voices across industries and borders. We aspire to create a publication that informs, inspires and encourages meaningful conversations about the future of business, leadership and society.</p>
+    </article>
+    <article class="pg-card vm-card">
+      <span class="vm-label">Our mission</span>
+      <h3>Inform. Inspire. Connect.</h3>
+      <p>Our mission is to deliver meaningful content that informs readers, celebrates visionary leadership and highlights ideas shaping businesses and industries.</p>
+      <p>We aim to share valuable insights, inspire through success stories, explore emerging opportunities and connect business leaders, entrepreneurs and professionals across the globe.</p>
+    </article>
   </div>
 </section>
 
@@ -50,7 +57,7 @@
           <span class="ico">{{ p.icon }}</span>
           <h3>{{ p.title }}</h3>
           <p>{{ p.text }}</p>
-          <span class="go">Explore →</span>
+          <span class="go">{{ p.cta }} →</span>
         </a>
       }
     </div>
@@ -62,7 +69,21 @@
     <div class="pg-title-row"><h2>What we stand for</h2><span class="rule"></span></div>
     <div class="values">
       @for (v of values; track v.title) {
-        <div class="value"><h3>{{ v.title }}</h3><p>{{ v.text }}</p></div>
+        <div class="value">
+          <span class="v-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              @switch (v.icon) {
+                @case ('compass') { <circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /> }
+                @case ('target') { <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /> }
+                @case ('clock') { <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /> }
+                @case ('voices') { <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /> }
+                @case ('eye') { <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /> }
+              }
+            </svg>
+          </span>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </div>
       }
     </div>
   </div>

@@ -56,7 +56,7 @@ create trigger articles_updated before update on public.articles
 
 create table if not exists public.insights (
   id           uuid primary key default gen_random_uuid(),
-  category     text not null check (category in ('Economy','Strategy','Technology','Sustainability','Finance')),
+  category     text not null check (category in ('Business & Economy','Leadership & Strategy','Technology & Innovation','Sustainability & ESG','Finance & Investment','Entrepreneurship','Industry Perspectives')),
   title        text not null check (char_length(title) between 8 and 200),
   summary      text not null check (char_length(summary) >= 20),
   details      text,                                  -- elaborate summary (paragraphs split by a blank line)

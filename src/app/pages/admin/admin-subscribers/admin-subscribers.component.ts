@@ -2,7 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { SubscribersService } from '../../../core/data/subscribers.service';
 
-type Filter = 'all' | 'subscribers' | 'applications';
+type Filter = 'all' | 'newsletter' | 'subscribers' | 'applications';
+const FILTER_SOURCE = { newsletter: 'Newsletter', subscribers: 'Get in touch', applications: 'Membership application' } as const;
 
 @Component({
   selector: 'app-admin-subscribers',
@@ -21,13 +22,14 @@ export class AdminSubscribersComponent {
   loading = this.svc.loading;
   errors = this.svc.errors;
   subscriberCount = this.svc.subscriberCount;
+  newsletterCount = this.svc.newsletterCount;
   applicationCount = this.svc.applicationCount;
 
   filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
     const f = this.filter();
     return this.leads().filter(l =>
-      (f === 'all' || (f === 'subscribers' ? l.source === 'Get in touch' : l.source === 'Membership application')) &&
+      (f === 'all' || l.source === FILTER_SOURCE[f]) &&
       (!q || l.name.toLowerCase().includes(q) || l.email.toLowerCase().includes(q) || l.phone.toLowerCase().includes(q))
     );
   });

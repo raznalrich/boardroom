@@ -23,17 +23,18 @@ export class AboutComponent {
   ];
 
   pillars = [
-    { icon: '💡', title: 'Insights & Articles', text: 'Long-form analysis and sector deep dives on strategy, technology, finance, healthcare, real estate and more.', link: '/insights' },
-    { icon: '🧭', title: 'Leadership Profiles', text: 'In-depth conversations with the CEOs, chairs and founders steering the region’s most influential organisations.', link: '/leadership-profiles' },
-    { icon: '🤝', title: 'Network', text: 'A private community of executives, with regional chapters and curated roundtables and dinners.', link: '/network' },
-    { icon: '🎤', title: 'Events', text: 'Summits, keynotes and invitation-only gatherings that bring decision-makers into the same room.', link: '/events' },
-    { icon: '📖', title: 'Magazine', text: 'Our flagship publication, available to read online and download as a PDF.', link: '/e-magazine' }
+    { icon: '💡', title: 'Insights & Articles', text: 'Explore business insights, industry developments and perspectives on leadership, technology, finance, healthcare, real estate and emerging opportunities.', link: '/insights', cta: 'Explore' },
+    { icon: '🧭', title: 'Leadership Profiles', text: 'Discover the journeys, experiences and insights of CEOs, founders, entrepreneurs and influential business leaders through exclusive interviews and inspiring stories.', link: '/leadership-profiles', cta: 'Explore' },
+    { icon: '🤝', title: 'Network & Connect', text: 'Building connections among business leaders, entrepreneurs and professionals through shared knowledge, meaningful conversations and future networking opportunities.', link: '/network', cta: 'Explore' },
+    { icon: '🎤', title: 'Events', text: 'Bringing business leaders and professionals together through future leadership summits, industry discussions, networking gatherings and recognition platforms.', link: '/events', cta: 'Coming Soon' },
+    { icon: '📖', title: 'Magazine', text: 'Discover Beyond the Boardroom, our flagship publication featuring business stories, leadership perspectives, industry insights and inspiring journeys.', link: '/e-magazine', cta: 'Read Magazine' }
   ];
 
   values = [
-    { title: 'Independence', text: 'We report and publish without fear or favour. Editorial decisions are made by editors.' },
-    { title: 'Accuracy', text: 'We check facts, name our sources where we can and correct mistakes openly.' },
-    { title: 'Respect for readers’ time', text: 'Clear writing, honest headlines and analysis you can act on.' },
-    { title: 'Open to new voices', text: 'Business leaders can contribute their own blogs and magazines for editorial review.' }
+    { icon: 'compass', title: 'Independence', text: 'We value independent thinking and responsible journalism. Our editorial decisions are guided by integrity, fairness and professional judgement.' },
+    { icon: 'target', title: 'Accuracy', text: 'We are committed to factual, reliable and well-researched content. We verify information, acknowledge sources and correct errors transparently.' },
+    { icon: 'clock', title: 'Respect for Readers’ Time', text: 'We value our readers’ time and trust through clear writing, meaningful insights and relevant perspectives.' },
+    { icon: 'voices', title: 'Diverse Voices', text: 'We welcome contributions from business leaders, entrepreneurs, industry experts and professionals, giving new ideas and perspectives a platform.' },
+    { icon: 'eye', title: 'Transparency', text: 'We believe in openness, accountability and honest communication with our readers, contributors and partners.' }
   ];
 }

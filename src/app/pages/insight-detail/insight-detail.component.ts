@@ -4,11 +4,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { Insight, InsightsService, insightImage } from '../../core/data/insights.service';
+import { NewsletterSignupComponent } from '../../shared/newsletter-signup/newsletter-signup.component';
 
 @Component({
   selector: 'app-insight-detail',
   standalone: true,
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, NewsletterSignupComponent],
   templateUrl: './insight-detail.component.html',
   styleUrls: ['./insight-detail.component.scss'],
   host: { class: 'pg' }

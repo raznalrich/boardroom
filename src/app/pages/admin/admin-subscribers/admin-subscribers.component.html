@@ -10,6 +10,7 @@
 
   <div class="tabs">
     <button [class.on]="filter() === 'all'" (click)="filter.set('all')">All <b>{{ leads().length }}</b></button>
+    <button [class.on]="filter() === 'newsletter'" (click)="filter.set('newsletter')">Newsletter <b>{{ newsletterCount() }}</b></button>
     <button [class.on]="filter() === 'applications'" (click)="filter.set('applications')">Membership applications <b>{{ applicationCount() }}</b></button>
     <button [class.on]="filter() === 'subscribers'" (click)="filter.set('subscribers')">Get in touch <b>{{ subscriberCount() }}</b></button>
   </div>

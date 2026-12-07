@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { supabase, UNIQUE_VIOLATION } from '../supabase/supabase';
 
-export type LeadSource = 'Get in touch' | 'Membership application';
+export type LeadSource = 'Get in touch' | 'Newsletter' | 'Membership application';
 
 /** One person who left their details on the website: a "Get in touch" sign-up or a membership application. */
 export interface Lead {
@@ -32,6 +32,7 @@ export class SubscribersService {
   readonly errors = signal<string[]>([]);
 
   readonly subscriberCount = computed(() => this.leads().filter(l => l.source === 'Get in touch').length);
+  readonly newsletterCount = computed(() => this.leads().filter(l => l.source === 'Newsletter').length);
   readonly applicationCount = computed(() => this.leads().filter(l => l.source === 'Membership application').length);
 
   async refresh(): Promise<void> {
@@ -47,7 +48,8 @@ export class SubscribersService {
     this.errors.set(errors);
 
     const fromSubs: Lead[] = (subs.data ?? []).map((r: any) => ({
-      key: 's-' + r.id, name: r.name, email: r.email, phone: '', date: r.created_at, source: 'Get in touch', status: ''
+      key: 's-' + r.id, name: r.name, email: r.email, phone: '', date: r.created_at,
+      source: r.source === 'Newsletter' ? 'Newsletter' : 'Get in touch', status: ''
     }));
     const fromApps: Lead[] = (apps.data ?? []).map((r: any) => ({
       key: 'a-' + r.id, name: r.name, email: r.email, phone: r.phone ?? '', date: r.created_at, source: 'Membership application', status: r.status ?? 'new'
@@ -57,7 +59,7 @@ export class SubscribersService {
   }
 
   /** Adds a subscriber. Returns 'duplicate' if the email is already subscribed. */
-  async add(name: string, email: string, source = 'Get in touch'): Promise<'ok' | 'duplicate' | 'error'> {
+  async add(name: string, email: string, source: 'Get in touch' | 'Newsletter' = 'Get in touch'): Promise<'ok' | 'duplicate' | 'error'> {
     const { error } = await supabase.from('subscribers').insert({ name: name.trim(), email: email.trim(), source });
     if (!error) return 'ok';
     if (error.code === UNIQUE_VIOLATION) return 'duplicate';

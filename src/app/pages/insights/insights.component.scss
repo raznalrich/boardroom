@@ -21,3 +21,6 @@
 a.feature, a.art { text-decoration: none; color: inherit; cursor: pointer; transition: transform .2s, box-shadow .2s; &:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.15); } }
 .more { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--btb-magenta); }
 .feature .more { color: var(--btb-gold); }
+
+.ins-empty { margin: 0; padding: 48px 24px; text-align: center; color: var(--btb-text-muted); border: 1px dashed var(--btb-ivory-border); border-radius: 10px;
+  button { display: block; margin: 14px auto 0; padding: 0; border: 0; background: none; color: var(--btb-magenta); font: inherit; font-weight: 700; cursor: pointer; &:hover { text-decoration: underline; } } }

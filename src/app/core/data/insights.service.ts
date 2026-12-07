@@ -2,7 +2,22 @@ import { Injectable, signal } from '@angular/core';
 import { supabase, dbError } from '../supabase/supabase';
 import { SaveResult } from './leaders.service';
 
-export const INSIGHT_CATEGORIES = ['Economy', 'Strategy', 'Technology', 'Sustainability', 'Finance'] as const;
+export const INSIGHT_CATEGORIES = [
+  'Business & Economy', 'Leadership & Strategy', 'Technology & Innovation', 'Sustainability & ESG',
+  'Finance & Investment', 'Entrepreneurship', 'Industry Perspectives'
+] as const;
+
+/**
+ * Old category names -> new ones. supabase/insight-categories.sql renames them in the database;
+ * until that has been run, insights loaded with an old name are shown under the new one.
+ */
+const LEGACY_CATEGORIES: Record<string, string> = {
+  Economy: 'Business & Economy',
+  Strategy: 'Leadership & Strategy',
+  Technology: 'Technology & Innovation',
+  Sustainability: 'Sustainability & ESG',
+  Finance: 'Finance & Investment'
+};
 
 export interface Insight {
   id: string;
@@ -74,7 +89,7 @@ export class InsightsService {
 
 function toInsight(r: any): Insight {
   return {
-    id: r.id, category: r.category, title: r.title, summary: r.summary, details: r.details ?? undefined,
+    id: r.id, category: LEGACY_CATEGORIES[r.category] ?? r.category, title: r.title, summary: r.summary, details: r.details ?? undefined,
     author: r.author, mins: r.read_mins, date: r.published_on, img: r.image_url ?? '', imgKey: r.image_key
   };
 }

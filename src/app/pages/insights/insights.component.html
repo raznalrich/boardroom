@@ -1,8 +1,8 @@
 <section class="pg-hero">
   <div class="pg-container">
     <span class="eyebrow">Insights</span>
-    <h1>Analysis for people who decide</h1>
-    <p>Long-form analysis, research and expert opinion on the economics, strategy and technology reshaping business.</p>
+    <h1>Ideas That Inform. Perspectives That Shape the Future.</h1>
+    <p>Expert analysis and fresh perspectives on business, leadership, technology and global trends, helping decision-makers understand change, discover opportunities and make informed decisions.</p>
   </div>
 </section>
 
@@ -27,6 +27,11 @@
               <span class="more">Read full insight →</span>
             </div>
           </a>
+        } @else if (loaded()) {
+          <p class="ins-empty">
+            {{ active() === 'All' ? 'New insights are on the way.' : 'No ' + active() + ' insights yet. New perspectives in this category are coming soon.' }}
+            @if (active() !== 'All') { <button type="button" (click)="active.set('All')">View all insights</button> }
+          </p>
         }
         <div class="card-grid">
           @for (a of rest(); track a.id) {

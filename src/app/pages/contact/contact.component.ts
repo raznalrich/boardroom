@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsService } from '../../core/data/forms.service';
 import { SITE } from '../../core/data/site.config';
 
@@ -18,7 +18,8 @@ export class ContactComponent {
 
   name = '';
   email = '';
-  subject = '';
+  /** Pre-filled from ?subject=… (e.g. the partnership buttons on the Events page). */
+  subject = (inject(ActivatedRoute).snapshot.queryParamMap.get('subject') ?? '').slice(0, 150);
   message = '';
   sending = false;
   error = '';

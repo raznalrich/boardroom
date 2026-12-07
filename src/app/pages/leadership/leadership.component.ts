@@ -18,7 +18,13 @@ export class LeadershipComponent {
   leaders = inject(LeadersService).all;
 
   filtered = computed(() => this.active() === 'All' ? this.leaders() : this.leaders().filter(l => l.region === this.active()));
-  stats = [{ v: '250+', l: 'Executives profiled' }, { v: '18', l: 'Countries' }, { v: '42', l: 'Industries' }, { v: '100', l: 'Power List members' }];
+  /** Words, not figures, while the platform is new; real counts can replace these later. */
+  stats = [
+    { v: 'Leadership', l: 'Stories & Insights' },
+    { v: 'Global', l: 'Leadership Perspectives' },
+    { v: 'Across', l: 'Diverse Industries' },
+    { v: 'Inspiring', l: 'Leaders & Changemakers' }
+  ];
 
   slug = leaderSlug;
 

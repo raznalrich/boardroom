@@ -1,0 +1,39 @@
+<section class="nl" [class.inline]="variant() === 'inline'" aria-labelledby="nl-title">
+  <div class="nl-inner">
+    <div class="nl-copy">
+      <span class="nl-eyebrow">Newsletter</span>
+      <h2 id="nl-title">Subscribe to Our Newsletter</h2>
+      <p>Business insights, leadership interviews, new articles, magazine editions and event updates, delivered to your inbox.</p>
+    </div>
+
+    @if (!done()) {
+      <form class="nl-form" #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+        <div class="nl-fields">
+          <div class="nl-field">
+            <label for="nl-name-{{ variant() }}">Name</label>
+            <input id="nl-name-{{ variant() }}" name="name" [(ngModel)]="name" required minlength="2" maxlength="120"
+                   placeholder="Your name" autocomplete="name" #n="ngModel" />
+            @if (n.invalid && (n.touched || f.submitted)) { <span class="nl-err">Please enter your name.</span> }
+          </div>
+          <div class="nl-field">
+            <label for="nl-email-{{ variant() }}">Email address</label>
+            <input id="nl-email-{{ variant() }}" name="email" type="email" [(ngModel)]="email" required email
+                   placeholder="you@company.com" autocomplete="email" #e="ngModel" />
+            @if (e.invalid && (e.touched || f.submitted)) { <span class="nl-err">Please enter a valid email address.</span> }
+          </div>
+          <button type="submit" class="nl-btn" [disabled]="sending()">{{ sending() ? 'Subscribing…' : 'Subscribe to Our Newsletter' }}</button>
+        </div>
+        @if (error()) { <span class="nl-err">{{ error() }}</span> }
+        <span class="nl-note">No spam. Unsubscribe anytime. See our <a routerLink="/privacy-policy">Privacy Policy</a>.</span>
+      </form>
+    } @else {
+      <div class="nl-done" role="status">
+        <span class="nl-tick">✓</span>
+        <div>
+          <strong>Thank you for subscribing, {{ name }}!</strong>
+          <p>Our next newsletter will arrive at {{ email }}.</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

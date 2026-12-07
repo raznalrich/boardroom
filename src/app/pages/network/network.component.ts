@@ -18,11 +18,17 @@ export class NetworkComponent {
   sending = signal(false);
   error = signal('');
 
-  stats = [{ v: '5,200+', l: 'Members' }, { v: '24', l: 'Chapters' }, { v: '60+', l: 'Private events / year' }, { v: '31', l: 'Countries' }];
+  /** What the network offers. No figures are shown while the community is new. */
+  highlights = ['A Growing Professional Community', 'Global Networking Opportunities', 'Curated Business Gatherings', 'Cross-Border Connections'];
 
-  chapters = [
-    { city: 'Dubai', members: 940 }, { city: 'Riyadh', members: 720 }, { city: 'Mumbai', members: 610 },
-    { city: 'Abu Dhabi', members: 530 }, { city: 'London', members: 410 }, { city: 'Doha', members: 280 }
+  /** Regions we focus on (matches the About page: rooted in the UAE, voices from five regions). */
+  regions = [
+    { name: 'United Arab Emirates', note: 'Our home base' },
+    { name: 'Middle East', note: 'GCC and the wider region' },
+    { name: 'Asia', note: 'Including India and South-East Asia' },
+    { name: 'Africa', note: 'Emerging markets and growth stories' },
+    { name: 'Europe', note: 'Established business centres' },
+    { name: 'The Americas', note: 'North and South America' }
   ];
 
   /** Membership application pop-up. */
