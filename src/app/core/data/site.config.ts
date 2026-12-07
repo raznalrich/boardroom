@@ -13,7 +13,7 @@ export const SITE = {
   /** Social media pages. !! Placeholders: put your real page addresses here, they are used by the footer icons !! */
   social: {
     facebook: 'https://www.facebook.com/beyondtheboardroom',
-    instagram: 'https://www.instagram.com/beyondtheboardroom',
+    instagram: 'https://www.instagram.com/beyond.the_boardroom/',
     linkedin: 'https://www.linkedin.com/company/beyond-the-boardroom-official/',
     x: 'https://x.com/beyondboardroom',
     youtube: 'https://www.youtube.com/@beyondtheboardroom'

@@ -7,6 +7,7 @@ import { Article, ArticlesService } from '../../core/data/articles.service';
 import { Banner, BannersService } from '../../core/data/banners.service';
 import { MagazinesService } from '../../core/data/magazines.service';
 import { SettingsService } from '../../core/data/settings.service';
+import { SITE } from '../../core/data/site.config';
 import { Leader, leaderImageUrl, leaderSlug } from '../../core/data/leaders.data';
 import { LeadersService } from '../../core/data/leaders.service';
 import { SubscribersService } from '../../core/data/subscribers.service';
@@ -44,6 +45,8 @@ export interface PowerListGroup {
   styleUrls: ['./btb-home.component.scss']
 })
 export class BtbHomeComponent implements OnInit, OnDestroy {
+  /** Company details and social links (core/data/site.config.ts). */
+  readonly site = SITE;
   // Main feature story slider: banners managed in the admin console (Supabase `banners` table)
   private bannersSvc = inject(BannersService);
   get heroSlides(): Banner[] {

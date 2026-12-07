@@ -54,7 +54,7 @@
             <span class="regional-tag">Regional</span>
             <div class="social-pills">
               <a href="#" class="social-pill" (click)="$event.preventDefault()" aria-label="Facebook">f</a>
-              <a href="#" class="social-pill" (click)="$event.preventDefault()" aria-label="Instagram">ig</a>
+              <a [href]="site.social.instagram" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram">ig</a>
               <img src="assets/images/infinite-pink.png" alt="Boardroom" class="social-pill infinity-pill" />
             </div>
           </div>
