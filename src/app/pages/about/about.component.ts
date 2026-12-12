@@ -24,9 +24,9 @@ export class AboutComponent {
 
   pillars = [
     { icon: '💡', title: 'Insights & Articles', text: 'Explore business insights, industry developments and perspectives on leadership, technology, finance, healthcare, real estate and emerging opportunities.', link: '/insights', cta: 'Explore' },
-    { icon: '🧭', title: 'Leadership Profiles', text: 'Discover the journeys, experiences and insights of CEOs, founders, entrepreneurs and influential business leaders through exclusive interviews and inspiring stories.', link: '/leadership-profiles', cta: 'Explore' },
-    { icon: '🤝', title: 'Network & Connect', text: 'Building connections among business leaders, entrepreneurs and professionals through shared knowledge, meaningful conversations and future networking opportunities.', link: '/network', cta: 'Explore' },
-    { icon: '🎤', title: 'Events', text: 'Bringing business leaders and professionals together through future leadership summits, industry discussions, networking gatherings and recognition platforms.', link: '/events', cta: 'Coming Soon' },
+    { icon: '🧭', title: 'Leadership Profiles', text: 'Discover the journeys, experiences and insights of CEOs, founders, entrepreneurs and influential visionary leaders through exclusive interviews and inspiring stories.', link: '/leadership-profiles', cta: 'Explore' },
+    { icon: '🤝', title: 'Network & Connect', text: 'Building connections among visionary leaders, entrepreneurs and professionals through shared knowledge, meaningful conversations and future networking opportunities.', link: '/network', cta: 'Explore' },
+    { icon: '🎤', title: 'Events', text: 'Bringing visionary leaders and professionals together through future leadership summits, industry discussions, networking gatherings and recognition platforms.', link: '/events', cta: 'Coming Soon' },
     { icon: '📖', title: 'Magazine', text: 'Discover Beyond the Boardroom, our flagship publication featuring business stories, leadership perspectives, industry insights and inspiring journeys.', link: '/e-magazine', cta: 'Read Magazine' }
   ];
 
@@ -34,7 +34,7 @@ export class AboutComponent {
     { icon: 'compass', title: 'Independence', text: 'We value independent thinking and responsible journalism. Our editorial decisions are guided by integrity, fairness and professional judgement.' },
     { icon: 'target', title: 'Accuracy', text: 'We are committed to factual, reliable and well-researched content. We verify information, acknowledge sources and correct errors transparently.' },
     { icon: 'clock', title: 'Respect for Readers’ Time', text: 'We value our readers’ time and trust through clear writing, meaningful insights and relevant perspectives.' },
-    { icon: 'voices', title: 'Diverse Voices', text: 'We welcome contributions from business leaders, entrepreneurs, industry experts and professionals, giving new ideas and perspectives a platform.' },
+    { icon: 'voices', title: 'Diverse Voices', text: 'We welcome contributions from visionary leaders, entrepreneurs, industry experts and professionals, giving new ideas and perspectives a platform.' },
     { icon: 'eye', title: 'Transparency', text: 'We believe in openness, accountability and honest communication with our readers, contributors and partners.' }
   ];
 }

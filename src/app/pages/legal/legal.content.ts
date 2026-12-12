@@ -29,7 +29,7 @@ export const LEGAL_DOCS: Record<'privacy' | 'refund', LegalDoc> = {
       {
         id: 'who-we-are', heading: '1. Who we are',
         paragraphs: [
-          `${SITE.legalName} ("we", "us") publishes executive news, insights, leadership profiles, events and a digital magazine, and runs a private community of business leaders. We are the controller of the personal information described in this policy.`,
+          `${SITE.legalName} ("we", "us") publishes executive news, insights, leadership profiles, events and a digital magazine, and runs a private community of visionary leaders. We are the controller of the personal information described in this policy.`,
           `You can reach us at ${SITE.email} or by post at ${SITE.address}.`
         ]
       },

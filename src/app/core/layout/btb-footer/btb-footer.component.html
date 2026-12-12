@@ -55,7 +55,8 @@
       <div class="footer-col contact-col">
         <h4 class="footer-col-heading white">Find us</h4>
         <ul class="contact-list">
-          <li><span class="ci">📍</span><span>{{ site.address }}</span></li>
+          <li><span class="ci">📍</span><span><strong>UAE:</strong> {{ site.address }}</span></li>
+          <li><span class="ci">📍</span><span><strong>India:</strong> {{ site.addressIndia }}</span></li>
           <li><span class="ci">✉️</span><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
           <li><span class="ci">📞</span><a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></li>
         </ul>
